@@ -95,24 +95,6 @@
       <img class="evidence" src="assets/evidence/poc-unauth-order-details-sanitized.png" alt="Sanitized proof of unauthenticated order detail exposure">
     </article>
 
-    <article class="work-card priority-high">
-      <div class="work-top"><span class="severity high">HIGH</span><span>BUSINESS LOGIC · PAYMENT VALIDATION</span></div>
-      <h3>Payment amount manipulation</h3>
-      <p>A captured successful payment request was replayed after changing the transaction amount from the expected value to zero. The application accepted the modified request and generated a successful zero-value invoice; repeated zero-value transactions were also accepted.</p>
-      <div class="poc"><span>POC · SANITIZED</span><code>$100 payment → request modified → $0 accepted</code><small>Invoice identifiers, dates, branding and other sensitive details are redacted; transaction amounts and success states are retained as evidence.</small></div>
-      <div class="card-meta"><span>Impact</span><strong>Financial integrity / payment bypass</strong><span>Fix</span><strong>Server-side amount validation + transaction integrity checks</strong></div>
-      <img class="evidence" src="assets/evidence/poc-payment-amount-manipulation-sanitized.png" alt="Sanitized invoice listing showing successful zero-value transactions">
-    </article>
-
-    <article class="work-card priority-high">
-      <div class="work-top"><span class="severity high">HIGH</span><span>IDOR · OBJECT-LEVEL AUTHORIZATION</span></div>
-      <h3>Cross-user invoice access</h3>
-      <p>Manipulating the invoice identifier exposed invoice details belonging to another user, demonstrating insufficient object-level authorization around a sensitive financial resource.</p>
-      <div class="poc"><span>POC · SANITIZED</span><code>GET /invoice_details/{invoice-id}</code><small>Invoice number, customer/supplier information, branding and financial values are redacted.</small></div>
-      <div class="card-meta"><span>Impact</span><strong>Unauthorized financial-data disclosure</strong><span>Fix</span><strong>Enforce ownership before object retrieval</strong></div>
-      <img class="evidence" src="assets/evidence/poc-invoice-idor-sanitized.png" alt="Sanitized proof of cross-user invoice detail access">
-    </article>
-
     <article class="work-card">
       <div class="work-top"><span class="severity medium">MEDIUM</span><span>INFORMATION DISCLOSURE · SQL ERROR</span></div>
       <h3>Verbose SQL error disclosure</h3>
@@ -120,6 +102,15 @@
       <div class="poc"><span>POC · SANITIZED</span><code>GET /api/products/?business_id={redacted}</code><small>Host, authorization material, identifier value and external URLs are redacted while the SQL error behavior remains visible.</small></div>
       <div class="card-meta"><span>Impact</span><strong>Internal implementation disclosure</strong><span>Fix</span><strong>Generic error handling + production debug controls</strong></div>
       <img class="evidence" src="assets/evidence/poc-sql-error-disclosure-sanitized.png" alt="Sanitized Burp Suite proof of verbose SQL error disclosure">
+    </article>
+
+    <article class="work-card">
+      <div class="work-top"><span class="severity medium">MEDIUM</span><span>LLM INTEGRATION · INPUT TRUST</span></div>
+      <h3>Client-controlled LLM context reflection</h3>
+      <p>During authorized testing, I modified the chatbot request to supply a minimal, controlled context object containing a unique canary value. The assistant returned that exact value in its response, demonstrating that client-supplied context could directly influence the model output.</p>
+      <div class="poc"><span>POC · SANITIZED</span><code>Client-supplied context → unique canary → exact response reflection</code><small>The request structure was crafted with assistance from Claude AI; the test, request modification and result validation were performed during the assessment.</small></div>
+      <div class="card-meta"><span>Impact</span><strong>Untrusted input influencing assistant output</strong><span>Fix</span><strong>Construct trusted context server-side + validate client input</strong></div>
+      <img class="evidence" src="assets/evidence/poc-llm-client-context-reflection-sanitized.png" alt="Sanitized proof of client-controlled context being reflected by an integrated LLM assistant">
     </article>
 
     <article class="work-card">
@@ -182,13 +173,16 @@
 
 <section id="fieldwork" class="section shell">
   <div class="section-heading">
-    <div><span class="eyebrow-text">04 · FIELD WORK &amp; REPRESENTATION</span><h2>Representing <em>National CERT Pakistan.</em></h2></div>
-    <p class="section-intro">PCC 2025 · Pak-Crypt International Symposium on Cybersecurity · Air University, Islamabad. Exhibition participation as an exhibitor representing National CERT Pakistan.</p>
+    <div><span class="eyebrow-text">04 · PROFESSIONAL REPRESENTATION</span><h2>Representing <em>National CERT Pakistan.</em></h2></div>
+    <p class="section-intro">Official exhibition representation at PCC 2025 · Pak-Crypt International Symposium on Cybersecurity · Air University, Islamabad.</p>
   </div>
-  <div class="gallery-grid">
-    <figure class="gallery-feature"><img src="assets/exhibition/pcc-01.jpg" alt="Hamza Saeed at the National CERT Pakistan exhibition booth during PCC 2025"><figcaption>Exhibition floor · National CERT Pakistan booth</figcaption></figure>
-    <figure><img src="assets/exhibition/pcc-02.jpg" alt="Hamza Saeed at the PCC 2025 cybersecurity symposium backdrop"><figcaption>PCC 2025 · Symposium backdrop</figcaption></figure>
-    <figure class="badge-figure"><img src="assets/exhibition/pcc-badge.jpg" alt="PCC 2025 exhibitor badge for Hamza Saeed"><figcaption>Official exhibitor badge</figcaption></figure>
+  <div class="project-feature">
+    <div class="project-index">NATIONAL CERT</div>
+    <div>
+      <h3>PCC 2025 · Cybersecurity Exhibition</h3>
+      <p>Represented National CERT Pakistan during the cybersecurity exhibition at Air University, Islamabad, engaging with attendees and representing the organization at its exhibition presence.</p>
+      <div class="chips"><span>National CERT Pakistan</span><span>PCC 2025</span><span>Air University · Islamabad</span></div>
+    </div>
   </div>
 </section>
 
